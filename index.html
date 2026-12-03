@@ -217,6 +217,15 @@
   .story .t { font-weight: 600; font-size: 16px; margin-top: 6px; line-height: 1.35; }
   .tile.wide { grid-column: span 2; } .tile.wide .val { font-size: 56px; }
   .cal-cell b { font-size: 10px; letter-spacing: -.02em; }
+  /* --- v8 additions --- */
+  .stack { display: grid; gap: 16px; align-content: start; min-width: 0; }
+  .ck { transition: opacity .35s, max-height .35s .25s, padding .35s .25s; max-height: 200px; overflow: hidden; }
+  .ck.gone { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; pointer-events: none; }
+  .ck.gone .box { background: var(--c, var(--green)); }
+  .ql a { display: grid; gap: 1px; border-radius: 14px; padding: 8px 14px; max-width: 280px; }
+  .ql a b { font-weight: 600; }
+  .ql a span { font: 500 11px var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  a.ev2:hover .t { text-decoration: underline; }
   .ql { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -4px 0 18px; font-size: 13px; }
   .ql .label { color: var(--c); margin-right: 4px; }
   .ql a { padding: 7px 13px; border-radius: 99px; font-weight: 600; border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line)); background: color-mix(in srgb, var(--c) 12%, var(--card)); }
@@ -269,13 +278,14 @@
     folder: '<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2"/>',
     youtube: '<rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/>',
     instagram: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M16.5 7.5v.01"/>',
+    facebook: '<path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3V3z"/>',
     tiktok: '<path d="M21 7.9v4a10 10 0 0 1-5-1.9v4.5a6.5 6.5 0 1 1-8-6.3v4.3a2.5 2.5 0 1 0 4 2V3h4.1A6 6 0 0 0 21 7.9z"/>',
     back: '<path d="m15 6-6 6 6 6"/>',
     check: '<path d="M20 6 9 17l-5-5"/>',
     x: '<path d="M18 6 6 18M6 6l12 12"/>',
     calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>'
   };
-  var PLAT_COLOR = { youtube: 'red', instagram: 'orange', tiktok: 'pink' };
+  var PLAT_COLOR = { youtube: 'red', instagram: 'orange', tiktok: 'pink', facebook: 'blue' };
 
   function icon(n) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || ICONS.folder) + '</svg>';
@@ -324,11 +334,11 @@
       .then(function (j) { if (j.ok) ok(j.data); else fail(new Error(j.error)); })
       .catch(fail);
   }
-  function save(updates, ok, fail) {
+  function send(body, ok, fail) {
     if (window.google && google.script && google.script.run) {
-      return google.script.run.withSuccessHandler(ok).withFailureHandler(fail).saveUpdates(key, updates);
+      return google.script.run.withSuccessHandler(ok).withFailureHandler(fail).dashWrite(key, body);
     }
-    fetch(EXEC_URL, { method: 'POST', body: JSON.stringify({ key: key, updates: updates }) })
+    fetch(EXEC_URL, { method: 'POST', body: JSON.stringify(Object.assign({ key: key }, body)) })
       .then(function (r) { return r.json(); })
       .then(function (j) { if (j.ok) ok(); else fail(new Error(j.error)); })
       .catch(fail);
@@ -415,32 +425,44 @@
       return x.url ? '<a class="row" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + inner + '</a>' : '<div class="row">' + inner + '</div>';
     }).join('');
   }
-  // Sheet items as checkboxes. Ticking one sets its status to "done" in the Sheet (it disappears on the next refresh).
-  var CK = [];
+  // Checklists. Ticking an item fades it out everywhere on the page and saves it: Sheet items get status "done",
+  // daily to-dos and Canvas assignments are recorded in the Sheet's Done tab. If saving fails, it comes back.
+  var CK = [], GONE = {};
+  function ckKey(x) { return x.key || ('i:' + x.area + '|' + x.title).toLowerCase(); }
   function checklist(list, emptyText) {
-    if (!list || !list.length) return empty(emptyText || 'Nothing open.');
+    list = (list || []).filter(function (x) { return !GONE[ckKey(x)]; });
+    if (!list.length) return empty(emptyText || 'Nothing open.');
     return list.map(function (x) {
       var i = CK.push(x) - 1;
-      return '<label class="ck' + (x.done ? ' done' : '') + '"><input type="checkbox"' + (x.done ? ' checked' : '') + ' onchange="toggleTask(' + i + ', this)">' +
-        '<span class="box"></span><div class="grow"><div class="t">' + esc(x.title) + '</div>' + (x.sub ? '<div class="s">' + esc(x.sub) + '</div>' : '') + '</div>' +
+      return '<label class="ck" data-k="' + esc(ckKey(x)) + '"' + (x.color ? ' style="--c:' + esc(cvar(x.color)) + '"' : '') + '>' +
+        '<input type="checkbox" onchange="toggleTask(' + i + ', this)"><span class="box"></span>' +
+        '<div class="grow"><div class="t">' + esc(x.title) + '</div>' + (x.sub ? '<div class="s">' + esc(x.sub) + '</div>' : '') + '</div>' +
         '<div class="r ' + esc(x.tone || '') + '">' + esc(x.right || '') + '</div></label>';
     }).join('');
   }
   function toggleTask(i, el) {
-    var x = CK[i], done = el.checked, set = function (v) { x.done = v; el.checked = v; el.parentNode.classList.toggle('done', v); };
-    set(done);
-    save([{ area: x.area, item: x.title, status: done ? 'done' : x.status || '', source: 'Dashboard' }], function () {}, function (err) {
-      set(!done);
-      alert('Couldn\'t save: ' + err.message);
-    });
+    var x = CK[i], k = ckKey(x);
+    var same = [].slice.call(document.querySelectorAll('.ck')).filter(function (n) { return n.getAttribute('data-k') === k; });
+    GONE[k] = true;
+    same.forEach(function (n) { n.querySelector('input').checked = true; n.classList.add('gone'); });
+    var redraw = setTimeout(route, 650); // after the fade, redraw so empty lists say so
+    send(x.key ? { action: 'check', check: x.key, done: true } : { updates: [{ area: x.area, item: x.title, status: 'done', source: 'Dashboard' }] },
+      function () {}, function (err) {
+        clearTimeout(redraw);
+        delete GONE[k];
+        route();
+        alert('Couldn\'t save "' + x.title + '": ' + err.message);
+      });
   }
   // Colored event cards: day on the left, title + details on the right. force = always use the given color.
   function evCards(list, emptyText, color, force) {
     if (!list || !list.length) return empty(emptyText);
     return list.map(function (x) {
       var c = cvar(force ? color : x.color || color || 'blue');
-      return '<div class="ev2" style="--c:' + esc(c) + '"><div class="d">' + esc(x.right) + '</div><div><div class="t">' + esc(x.title) + '</div>' +
-        (x.sub ? '<div class="s">' + esc(x.sub) + '</div>' : '') + '</div></div>';
+      var inner = '<div class="d">' + esc(x.right) + '</div><div><div class="t">' + esc(x.title) + '</div>' +
+        (x.sub ? '<div class="s">' + esc(x.sub) + '</div>' : '') + '</div>';
+      return x.url ? '<a class="ev2" style="--c:' + esc(c) + '" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + inner + '</a>'
+                   : '<div class="ev2" style="--c:' + esc(c) + '">' + inner + '</div>';
     }).join('');
   }
   // own=true: use each event's own color (its Google Calendar class color on School) instead of the category color.
@@ -474,7 +496,7 @@
   }
   function quickLinks(list, color, area) {
     return '<div class="ql" style="--c:' + esc(cvar(color)) + '"><span class="label">Quick links</span>' + (list && list.length ? list.map(function (l) {
-      return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.title) + '</a>';
+      return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener"><b>' + esc(l.title) + '</b><span>' + esc(l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</span></a>';
     }).join('') : '<span class="dim">None yet. Muse adds them to the Links tab (area "' + esc(area) + '").</span>') + '</div>';
   }
   function tiles(list) { return '<div class="tiles" style="margin-bottom:18px">' + list.join('') + '</div>'; }
@@ -511,7 +533,12 @@
       '<a class="cell" href="#/school"><div class="label">Due this week</div><div class="big" style="color:var(--amber)">' + st.dueWeek + '</div><div class="muted">' + st.dueToday + ' due today</div></a>' +
       '<div class="cell"><div class="label">Needs you</div><div class="big" style="color:' + (st.attention ? 'var(--red)' : 'var(--text)') + '">' + st.attention + '</div><div class="muted">blocked or waiting on a reply</div></div>' +
       '</div>';
-    var two = '<div class="two">' + card('Today', timeline(d.schedule, true)) + card('Due soon', rows(d.due, 'Nothing due in the next two days.')) + '</div>';
+    var onToday = {};
+    (d.todayList || []).forEach(function (x) { onToday[x.title] = true; });
+    var soon = d.due.filter(function (x) { return !onToday[x.title]; }); // today's items live in the to-do list
+    var two = '<div class="two">' + card('Today', timeline(d.schedule, true)) + '<div class="stack">' +
+      card('To-do today', checklist(d.todayList, 'All done for today.'), 'green') +
+      card('Due soon', rows(soon, 'Nothing else due in the next two days.')) + '</div></div>';
     var week = '<div class="label sec-title">Rest of the week</div>' + weekView(d.week.slice(1)) + '<div style="height:26px"></div>';
     var t = '<div class="label sec-title">Sections</div><div class="tiles">' + d.sections.map(function (s) {
       var v = s.headline.compact && s.headline.value !== '-' ? num(+s.headline.value) : s.headline.value;
@@ -545,7 +572,7 @@
       var kc = k.color || s.color;
       return pageHead(k.course, 'Home / School /', '#/school') + (k.name ? '<div class="muted" style="margin:-8px 0 16px">' + esc(k.name) + '</div>' : '') +
         statTiles([{ label: 'Due · next 7 days', value: String(k.assignments.length) }, { label: 'Next class', value: k.next || '-' }], kc) +
-        '<div class="two">' + card('Assignments · next 7 days', evCards(k.assignments, 'Nothing due this week.', kc, true), kc) +
+        '<div class="two">' + card('Assignments · next 7 days', checklist(k.assignments, 'Nothing due this week.'), kc) +
         card('Class times · this week', evCards(k.meetings, 'No classes this week.', kc, true), kc) + '</div>';
     }
     var t = s.classes.length ? tiles(s.classes.map(function (x) {
@@ -555,7 +582,7 @@
     })) : '';
     var isSchool = function (e) { return e.cat === 'school'; };
     return pageHead(s.name, 'Home /', '#/') + t + '<div class="two">' + card('Classes today', timeline(s.schedule, false, true)) +
-      card('Assignments · next 7 days', evCards(s.assignments, 'No assignments due this week.')) + '</div>' +
+      card('Assignments · next 7 days', checklist(s.assignments, 'No assignments due this week.')) + '</div>' +
       '<div class="label sec-title">This week</div>' + weekView(DATA.week, isSchool, true) + '<div style="height:22px"></div>' +
       (s.rows.length || s.stats.length ? tasksBody(s, 'Classwork checklist') : '');
   }
@@ -576,14 +603,14 @@
       card('To-do checklist', checklist(cur.rows, 'Nothing open. Add items with area "' + cur.name + '".'), col) + '</div>';
   }
 
-  var STAGES = { applied: ['blue', 'Applied'], interview: ['amber', 'Interviewing'], offer: ['green', 'Offer'], rejected: ['red', 'Rejected'] };
+  var STAGES = { applied: ['green', 'Applied'], interview: ['violet', 'Interviewing'], offer: ['amber', 'Offer'], rejected: ['red', 'Rejected'] };
   function internPage(s, sub) {
     var p = s.programs, apps = s.apps || [];
     var stage = function (st) { return apps.filter(function (a) { return a.stage === st; }); };
     var appList = function (list) {
       return list.length ? list.map(function (a) {
         var st = STAGES[a.stage];
-        return '<div class="ev2" style="--c:' + cvar(st[0]) + '"><div class="d">' + esc(a.at ? short(a.at) : '') + '</div>' +
+        return '<div class="ev2" style="--c:' + cvar(st[0]) + '"><div class="d">' + esc(a.dated ? short(a.at) : 'no date') + '</div>' +
           '<div class="split"><div><div class="t">' + esc(a.title) + '</div>' + (a.sub ? '<div class="s">' + esc(a.sub) + '</div>' : '') + '</div>' +
           '<span class="pill c">' + esc(st[1]) + '</span></div></div>';
       }).join('') : empty('Nothing here yet. Muse adds these as Internships items with a status like "applied", "interview", "offer" or "rejected".');
@@ -595,19 +622,23 @@
       interview: ['Interviewing', 'amber', appList(stage('interview'))],
       offer: ['Offers', 'green', appList(stage('offer'))],
       rejected: ['Rejections', 'red', appList(stage('rejected'))],
-      programs: ['Open programs (' + p.open + ')', 'cyan', p.error ? empty(p.error) : rows(p.list, 'Nothing open right now.')]
+      exploratory: ['Exploratory programs', 'teal', evCards(s.exploratory || [], 'None yet. Programs you join show here (from your calendar, or items with area "Exploratory Programs").', 'teal', true)],
+      programs: ['Open programs (' + p.open + ')', 'cyan', p.error ? empty(p.error) : evCards(p.list.map(function (x) {
+        return { title: x.title, sub: [x.sub, x.status].filter(Boolean).join(' · '), right: x.dated ? 'Due ' + x.right : x.right, url: x.url, color: x.dated ? 'orange' : 'cyan' };
+      }), 'Nothing open right now.')]
     };
     if (pages[sub]) return pageHead(pages[sub][0], 'Home / Internships /', '#/internships') + '<div class="card" style="--c:' + cvar(pages[sub][1]) + '">' + pages[sub][2] + '</div>';
     var n = function (st) { return String(stage(st).length); };
     var first = function (st, none) { return stage(st)[0] ? stage(st)[0].title : none; };
     var next = upcoming[0];
     return pageHead(s.name, 'Home /', '#/') + tiles([
-      tile('#/internships/applied', 'blue', 'briefcase', 'Internships applied to', String(apps.length), 'total', apps[0] ? 'latest: ' + apps[0].title : 'none yet', 'view all', 'ok', '', 'wide'),
+      tile('#/internships/applied', 'green', 'briefcase', 'Internships applied to', String(apps.length), 'total', apps[0] ? 'latest: ' + apps[0].title : 'none yet', 'view all', 'ok', '', 'wide'),
       tile('#/internships/upcoming', 'orange', 'calendar', 'Upcoming deadlines', String(upcoming.length), 'next 14D', next ? next.right + ' · ' + next.title : 'nothing scheduled', upcoming.length ? 'soon' : 'clear', upcoming.length ? 'warn' : 'idle'),
-      tile('#/internships/interview', 'amber', 'users', 'Interviewing', n('interview'), '', first('interview', 'none yet'), 'in progress', 'idle'),
-      tile('#/internships/offer', 'green', 'check', 'Offers', n('offer'), '', first('offer', 'none yet'), 'accepted', 'ok'),
+      tile('#/internships/interview', 'violet', 'users', 'Interviewing', n('interview'), '', first('interview', 'none yet'), 'in progress', 'idle'),
+      tile('#/internships/offer', 'amber', 'check', 'Offers', n('offer'), '', first('offer', 'none yet'), 'accepted', 'ok'),
       tile('#/internships/rejected', 'red', 'x', 'Rejections', n('rejected'), '', first('rejected', 'none'), 'closed', 'idle'),
-      tile('#/internships/programs', 'cyan', 'list', 'Open programs', String(p.open || 0), 'to apply', p.list[0] ? p.list[0].title + ' · ' + p.list[0].right : 'nothing open', p.error ? 'error' : 'tracker', p.error ? 'bad' : 'ok')
+      tile('#/internships/exploratory', 'teal', 'sparkles', 'Exploratory programs', String((s.exploratory || []).length), 'joined', (s.exploratory || [])[0] ? s.exploratory[0].title : 'none yet', 'programs', 'ok'),
+      tile('#/internships/programs', 'cyan', 'list', 'Open programs', String(p.open || 0), 'to apply', p.list[0] ? p.list[0].title + ' · ' + (p.list[0].dated ? 'due ' : '') + p.list[0].right : 'nothing open', p.error ? 'error' : 'tracker', p.error ? 'bad' : 'ok')
     ]) + tasksBody(s);
   }
 
