@@ -226,6 +226,11 @@
   .ql a b { font-weight: 600; }
   .ql a span { font: 500 11px var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   a.ev2:hover .t { text-decoration: underline; }
+  .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 6; display: flex; align-items: center; gap: 14px;
+           max-width: calc(100vw - 24px); padding: 10px 10px 10px 16px; border-radius: 14px; background: #1b2330f2; border: 1px solid var(--line); box-shadow: 0 8px 30px #0008; font-size: 14px; }
+  .toast[hidden] { display: none; }
+  .toast span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toast button { border: 0; border-radius: 10px; padding: 8px 14px; background: var(--green); color: #061021; font-weight: 700; cursor: pointer; flex: none; }
   .ql { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -4px 0 18px; font-size: 13px; }
   .ql .label { color: var(--c); margin-right: 4px; }
   .ql a { padding: 7px 13px; border-radius: 99px; font-weight: 600; border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line)); background: color-mix(in srgb, var(--c) 12%, var(--card)); }
@@ -252,6 +257,7 @@
   </div>
 </main>
 <nav class="dock" id="dock" hidden></nav>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script>
   var URL_KEY = new URLSearchParams(location.search).get('k');
   // Used when the page is opened outside Apps Script (the home-screen app version).
@@ -446,14 +452,45 @@
     GONE[k] = true;
     same.forEach(function (n) { n.querySelector('input').checked = true; n.classList.add('gone'); });
     var redraw = setTimeout(route, 650); // after the fade, redraw so empty lists say so
+    UNDO.push(x);
+    toast(x);
     send(x.key ? { action: 'check', check: x.key, done: true } : { updates: [{ area: x.area, item: x.title, status: 'done', source: 'Dashboard' }] },
       function () {}, function (err) {
         clearTimeout(redraw);
         delete GONE[k];
+        UNDO = UNDO.filter(function (u) { return u !== x; });
+        hideToast();
         route();
         alert('Couldn\'t save "' + x.title + '": ' + err.message);
       });
   }
+  // Undo: the toast's button or Ctrl+Z (Cmd+Z) brings back the last checked item, one at a time.
+  var UNDO = [], toastTimer;
+  function toast(x) {
+    var t = $('toast');
+    t.innerHTML = '<span>Checked off <b>' + esc(x.title) + '</b></span><button onclick="undoLast()">Undo</button>';
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 8000);
+  }
+  function hideToast() { $('toast').hidden = true; }
+  function undoLast() {
+    var x = UNDO.pop();
+    if (!x) return;
+    delete GONE[ckKey(x)];
+    hideToast();
+    route();
+    send(x.key ? { action: 'check', check: x.key, done: false } : { updates: [{ area: x.area, item: x.title, status: x.status || '', source: 'Dashboard' }] },
+      function () {}, function (err) {
+        GONE[ckKey(x)] = true;
+        route();
+        alert('Couldn\'t undo "' + x.title + '": ' + err.message);
+      });
+  }
+  document.addEventListener('keydown', function (e) {
+    var typing = /input|textarea|select/i.test((e.target || {}).tagName || '') && e.target.type !== 'checkbox';
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && UNDO.length && !typing) { e.preventDefault(); undoLast(); }
+  });
   // Colored event cards: day on the left, title + details on the right. force = always use the given color.
   function evCards(list, emptyText, color, force) {
     if (!list || !list.length) return empty(emptyText);
