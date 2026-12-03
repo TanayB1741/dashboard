@@ -222,9 +222,7 @@
   .ck { transition: opacity .35s, max-height .35s .25s, padding .35s .25s; max-height: 200px; overflow: hidden; }
   .ck.gone { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; pointer-events: none; }
   .ck.gone .box { background: var(--c, var(--green)); }
-  .ql a { display: grid; gap: 1px; border-radius: 14px; padding: 8px 14px; max-width: 280px; }
   .ql a b { font-weight: 600; }
-  .ql a span { font: 500 11px var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   a.ev2:hover .t { text-decoration: underline; }
   .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 6; display: flex; align-items: center; gap: 14px;
            max-width: calc(100vw - 24px); padding: 10px 10px 10px 16px; border-radius: 14px; background: #1b2330f2; border: 1px solid var(--line); box-shadow: 0 8px 30px #0008; font-size: 14px; }
@@ -533,7 +531,7 @@
   }
   function quickLinks(list, color, area) {
     return '<div class="ql" style="--c:' + esc(cvar(color)) + '"><span class="label">Quick links</span>' + (list && list.length ? list.map(function (l) {
-      return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener"><b>' + esc(l.title) + '</b><span>' + esc(l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</span></a>';
+      return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener"><b>' + esc(l.title) + '</b></a>';
     }).join('') : '<span class="dim">None yet. Muse adds them to the Links tab (area "' + esc(area) + '").</span>') + '</div>';
   }
   function tiles(list) { return '<div class="tiles" style="margin-bottom:18px">' + list.join('') + '</div>'; }
