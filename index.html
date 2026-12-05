@@ -440,7 +440,8 @@
       var i = CK.push(x) - 1;
       return '<label class="ck" data-k="' + esc(ckKey(x)) + '"' + (x.color ? ' style="--c:' + esc(cvar(x.color)) + '"' : '') + '>' +
         '<input type="checkbox" onchange="toggleTask(' + i + ', this)"><span class="box"></span>' +
-        '<div class="grow"><div class="t">' + esc(x.title) + '</div>' + (x.sub ? '<div class="s">' + esc(x.sub) + '</div>' : '') + '</div>' +
+        '<div class="grow"><div class="t">' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">' + esc(x.title) + ' ↗</a>' : esc(x.title)) + '</div>' +
+        (x.sub ? '<div class="s">' + esc(x.sub) + '</div>' : '') + '</div>' +
         '<div class="r ' + esc(x.tone || '') + '">' + esc(x.right || '') + '</div></label>';
     }).join('');
   }
@@ -658,8 +659,8 @@
       offer: ['Offers', 'green', appList(stage('offer'))],
       rejected: ['Rejections', 'red', appList(stage('rejected'))],
       exploratory: ['Exploratory programs', 'teal', evCards(s.exploratory || [], 'None yet. Programs you join show here (from your calendar, or items with area "Exploratory Programs").', 'teal', true)],
-      programs: ['Open programs (' + p.open + ')', 'cyan', p.error ? empty(p.error) : evCards(p.list.map(function (x) {
-        return { title: x.title, sub: [x.sub, x.status].filter(Boolean).join(' · '), right: x.dated ? 'Due ' + x.right : x.right, url: x.url, color: x.dated ? 'orange' : 'cyan' };
+      programs: ['Open programs (' + p.open + ')', 'cyan', p.error ? empty(p.error) : checklist(p.list.map(function (x) {
+        return { title: x.title, sub: [x.sub, x.status].filter(Boolean).join(' · '), right: x.dated ? 'Due ' + x.right : x.right, url: x.url, key: x.key, color: x.dated ? 'orange' : 'cyan' };
       }), 'Nothing open right now.')]
     };
     if (pages[sub]) return pageHead(pages[sub][0], 'Home / Internships /', '#/internships') + '<div class="card" style="--c:' + cvar(pages[sub][1]) + '">' + pages[sub][2] + '</div>';
