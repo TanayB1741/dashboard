@@ -726,12 +726,13 @@
       .concat([{ label: p.viewsLabel + ' · ' + RANGE + 'D', value: v.length ? num(vSum) : '-', color: c },
                { label: p.audienceLabel + ' · ' + RANGE + 'D', value: aChange === null ? '-' : (aChange > 0 ? '+' : '') + num(aChange), color: c, cls: aChange > 0 ? 'pos' : aChange < 0 ? 'neg' : '' }]);
     var posts = p.recent.slice().reverse(); // oldest -> newest for the per-post charts
-    var perPost = function (i) { return posts.filter(function (r) { return r.nums[i] && r.nums[i].value != null; }).map(function (r) { return { d: short(r.published) + ' ' + r.title, v: r.nums[i].value }; }); };
-    var postAx = function (y) { return { y: y, x: 'Posts, oldest to newest', first: short(posts[0].published), last: short(posts[posts.length - 1].published) }; };
+    var chartPosts = posts.filter(function (r) { return String(r.published || '').slice(0, 10) > shiftDay(DATA.today, -RANGE); }); // per-post charts follow the 7D / 28D / 90D range
+    var perPost = function (i) { return chartPosts.filter(function (r) { return r.nums[i] && r.nums[i].value != null; }).map(function (r) { return { d: short(r.published) + ' ' + r.title, v: r.nums[i].value }; }); };
+    var postAx = function (y) { return { y: y, x: 'Posts, oldest to newest', first: short(chartPosts[0].published), last: short(chartPosts[chartPosts.length - 1].published) }; };
     var charts = '<div class="grid2">' +
       card(p.viewsLabel + ' per day', bars(v, cvar(c), '', { y: p.viewsLabel }) || waiting, c) +
       card(p.audienceLabel + ' over time', line(a, cvar(c), { y: p.audienceLabel }) || waiting, c) +
-      (posts.length ? card('Views by post · last ' + posts.length, bars(perPost(0), cvar(c), '', postAx('Views')) || empty('No view counts yet.'), c) +
+      (chartPosts.length ? card('Views by post · last ' + chartPosts.length, bars(perPost(0), cvar(c), '', postAx('Views')) || empty('No view counts yet.'), c) +
         card('Likes by post', bars(perPost(1), cvar(c), '', postAx('Likes')) || empty('No like counts yet.'), c) : '') + '</div>';
     var idx = { views: 0, likes: 1, comments: 2 }[SORT];
     var order = p.recent.slice();
