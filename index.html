@@ -233,6 +233,61 @@
   .ql .label { color: var(--c); margin-right: 4px; }
   .ql a { padding: 7px 13px; border-radius: 99px; font-weight: 600; border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line)); background: color-mix(in srgb, var(--c) 12%, var(--card)); }
   .ql a:hover { border-color: var(--c); }
+  /* --- v9: budget --- */
+  .rangebar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 14px; }
+  .rangebar .seg { margin-left: 0; }
+  .bf { display: grid; gap: 12px; margin: 4px 0 18px; padding: 16px; border-radius: 14px; background: var(--card2); border: 1px solid var(--line); }
+  .bf .f2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .bf label { display: grid; gap: 6px; font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .bf input, .bf select, .filters input, .plan input.num { margin: 0; }
+  .bf select, .filters select { font: inherit; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); width: 100%; }
+  .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .btn { border: 0; border-radius: 12px; padding: 10px 18px; background: var(--green); color: #061021; font-weight: 700; cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn.sm { padding: 5px 12px; font-size: 12px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .filters .fi { flex: 1 1 200px; padding: 8px 12px; } .filters .sel { width: auto; padding: 8px 10px; font-size: 12px; }
+  .filters .dt, .rangebar .dt { width: 140px; margin: 0; padding: 7px 10px; font-size: 13px; }
+  .btx { display: flex; align-items: center; gap: 10px; padding: 10px 0 10px 12px; border-top: 1px solid var(--line); border-left: 3px solid var(--c); margin-left: 0; }
+  .btx:first-of-type { border-top: 0; }
+  .btx .grow { flex: 1; min-width: 0; } .btx .t { font-weight: 500; } .btx .s { color: var(--muted); font-size: 13px; }
+  .btx .r { font: 600 13px var(--mono); white-space: nowrap; }
+  .bi { border: 0; background: none; color: var(--muted); width: 32px; height: 32px; border-radius: 9px; cursor: pointer; display: grid; place-items: center; flex: none; }
+  .bi:hover { background: #ffffff0d; color: var(--text); } .bi svg { width: 17px; height: 17px; }
+  .plan { padding: 10px 0; border-top: 1px solid var(--line); } .plan:first-of-type { border-top: 0; padding-top: 0; }
+  .ph { display: flex; align-items: center; gap: 8px; } .ph b { font-weight: 600; } .ph .muted { margin-right: auto; font-size: 13px; }
+  .ph b:only-of-type, .plan .ph > b:first-child { flex: 0 1 auto; }
+  .ph input.num { width: 112px; margin-left: auto; padding: 7px 10px; }
+  .pm { display: flex; justify-content: space-between; font: 500 12px var(--mono); margin-top: 6px; }
+  .pbar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 8px; }
+  .pbar i { display: block; height: 100%; border-radius: 99px; transition: width .3s; }
+  .pbar i.ok { background: var(--green); } .pbar i.warn { background: var(--amber); } .pbar i.hot { background: var(--orange); } .pbar i.bad { background: var(--red); }
+  .cd { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .warnbox { display: flex; gap: 10px; align-items: center; padding: 10px 12px; margin-bottom: 10px; border-radius: 12px; color: var(--amber); background: #f5c45114; border: 1px solid #f5c45140; font-size: 13px; }
+  .warnbox svg { width: 16px; height: 16px; flex: none; }
+  .dwrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .donut { width: 170px; height: 170px; flex: none; } .donut .dn { cursor: pointer; transition: opacity .2s; }
+  .donut .dl { font: 600 8px var(--mono); fill: var(--muted); letter-spacing: .1em; } .donut .dv { font: 700 16px var(--mono); fill: var(--text); }
+  .legend2 { flex: 1; min-width: 180px; display: grid; gap: 6px; }
+  .lg { display: grid; grid-template-columns: 12px 1fr auto 44px; gap: 8px; align-items: center; text-align: left; border: 1px solid var(--line); background: var(--card2); border-radius: 12px; padding: 9px 12px; cursor: pointer; }
+  .lg i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); } .lg b { font: 600 13px var(--mono); } .lg em { font: 500 12px var(--mono); color: var(--muted); font-style: normal; text-align: right; }
+  .lg.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 12%, var(--card)); }
+  .sub { margin-top: 14px; padding-top: 6px; border-top: 1px solid var(--line); }
+  .vs { margin-bottom: 12px; } .vh { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; } .vh span { font: 500 12px var(--mono); color: var(--muted); }
+  .vb { position: relative; height: 10px; border-radius: 99px; background: var(--line); overflow: visible; } .vb i { display: block; height: 100%; border-radius: 99px; }
+  .vb u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); border-radius: 2px; }
+  .split { display: flex; height: 14px; border-radius: 99px; overflow: hidden; margin-bottom: 14px; background: var(--line); }
+  .two2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .bigv { font: 700 20px var(--mono); margin: 4px 0 2px; }
+  .ins { display: flex; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); } .ins:first-of-type { border-top: 0; padding-top: 2px; }
+  .ins i { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; flex: none; background: var(--blue); box-shadow: 0 0 8px var(--blue); }
+  .ins.bad i { background: var(--red); box-shadow: 0 0 8px var(--red); } .ins.warn i { background: var(--amber); box-shadow: 0 0 8px var(--amber); } .ins.ok i { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .ins .t { font-weight: 600; } .ins .s { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .goal { padding: 12px 0; border-top: 1px solid var(--line); } .goal:first-of-type { border-top: 0; padding-top: 2px; }
+  .hist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .hm { font: 600 11px var(--mono); padding: 4px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+  .hm.ok { color: var(--green); border-color: #4ade8040; } .hm.bad { color: var(--red); border-color: #ff5a5a40; }
+  .pm .idle { color: var(--muted); }
+  @media (max-width: 640px) { .filters .dt, .rangebar .dt { width: 46%; } .ph { flex-wrap: wrap; } .ph input.num { width: 100%; } }
   main { padding-top: calc(22px + env(safe-area-inset-top)); }
 </style>
 </head>
@@ -267,7 +322,7 @@
   // Calendar categories: color + label. Keep ids in sync with CATEGORY_RULES in Code.gs.
   var CATS = { school: ['blue', 'School'], clubs: ['teal', 'Clubs'], ugc: ['violet', 'UGC'], roblox: ['green', 'Roblox'],
                internships: ['orange', 'Internships'], other: ['pink', 'Misc'] };
-  var SHORT = { betting: 'Bets', internships: 'Intern', misc: 'Misc' };
+  var SHORT = { betting: 'Bets', internships: 'Intern', misc: 'Misc', budget: 'Budget' };
 
   var ICONS = {
     home: '<path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
@@ -284,6 +339,8 @@
     instagram: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M16.5 7.5v.01"/>',
     facebook: '<path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3V3z"/>',
     tiktok: '<path d="M21 7.9v4a10 10 0 0 1-5-1.9v4.5a6.5 6.5 0 1 1-8-6.3v4.3a2.5 2.5 0 1 0 4 2V3h4.1A6 6 0 0 0 21 7.9z"/>',
+    dollar: '<path d="M12 2v20"/><path d="M17 6.5C16 5 14.3 4 12 4 9 4 7 5.4 7 7.7c0 5 10 2.6 10 7.6 0 2.3-2 3.7-5 3.7-2.4 0-4.4-1-5.4-2.6"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
     back: '<path d="m15 6-6 6 6 6"/>',
     check: '<path d="M20 6 9 17l-5-5"/>',
     x: '<path d="M18 6 6 18M6 6l12 12"/>',
@@ -349,7 +406,8 @@
   }
   function load() {
     if (!key) return showGate();
-    fetchData(function (d) { store('set', key); DATA = d; $('gate').hidden = true; $('app').hidden = false; $('dock').hidden = false; route(); },
+    fetchData(function (d) { store('set', key); DATA = d; $('gate').hidden = true; $('app').hidden = false; $('dock').hidden = false;
+      if (!/input|select|textarea/i.test((document.activeElement || {}).tagName || '')) route(); }, // don't wipe a form mid-typing
       function (err) {
         if (/Wrong key/.test(err.message)) { key = ''; store('del'); showGate('That key didn\'t work.'); }
         else { if ($('app').hidden) showGate('Error: ' + err.message); $('updated').innerHTML = '<span class="dot" style="background:var(--red);box-shadow:0 0 10px var(--red)"></span>' + esc('Couldn\'t refresh: ' + err.message); }
@@ -592,6 +650,7 @@
     if (s.id === 'betting') return bettingPage(s, head);
     if (s.kind === 'internships') return internPage(s, sub);
     if (s.kind === 'news') return newsPage(s, sub);
+    if (s.kind === 'budget') return budgetPage(s);
     if (s.kind === 'misc') {
       var pal = ['pink', 'violet', 'cyan', 'amber', 'green', 'orange', 'blue'];
       return head + statTiles(s.stats, s.color) + '<div class="two">' +
@@ -779,6 +838,430 @@
   }
 
   // ---------- routing ----------
+  /* BUDGET-CALC (pure functions: no DOM, so tests can run them) */
+  var BCATS = ['School', 'Personal', 'Content', 'Miscellaneous'];
+  function fm(n) { return (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function fm0(n) { return (n < 0 ? '-' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-US'); }
+  function bYm(d) { return d.slice(0, 7); }
+  function bDim(ym) { return new Date(+ym.slice(0, 4), +ym.slice(5, 7), 0).getDate(); }
+  function bShift(ym, n) { var d = new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1 + n, 1); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
+  function bAdd(day, n) {
+    var d = new Date(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10) + n);
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function bWeekStart(day) { var dow = new Date(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10)).getDay(); return bAdd(day, -((dow + 6) % 7)); } // Monday
+  function bMonthLabel(ym) { return new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1).toLocaleDateString('en-US', { month: 'short', year: '2-digit' }); }
+  function bSum(list) { var t = 0; list.forEach(function (x) { t += x.amount; }); return Math.round(t * 100) / 100; }
+  function bMonth(tx, ym) { return tx.filter(function (x) { return bYm(x.d) === ym; }); }
+  function bMedian(a) {
+    if (!a.length) return 0;
+    var s = a.slice().sort(function (x, y) { return x - y; }), m = Math.floor(s.length / 2);
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+  function bByCat(list) {
+    var by = {};
+    BCATS.forEach(function (c) { by[c] = 0; });
+    list.forEach(function (x) { by[x.cat] = (by[x.cat] || 0) + x.amount; });
+    BCATS.forEach(function (c) { by[c] = Math.round(by[c] * 100) / 100; });
+    return by;
+  }
+  function bRange(r, today, from, to) {
+    var ym = bYm(today);
+    if (r === 'week') return [bAdd(today, -6), today];
+    if (r === 'year') return [today.slice(0, 4) + '-01-01', today.slice(0, 4) + '-12-31'];
+    if (r === 'custom') return [from || bAdd(today, -29), to || today];
+    return [ym + '-01', ym + '-' + ('0' + bDim(ym)).slice(-2)];
+  }
+  function bInRange(tx, from, to) { return tx.filter(function (x) { return x.d >= from && x.d <= to; }); }
+
+  // Spending per day / week (Monday) / month across a range, zeros included.
+  function bSeries(tx, from, to, group) {
+    var by = {}, order = [], day = from, n = 0;
+    tx.forEach(function (x) { by[x.d] = (by[x.d] || 0) + x.amount; });
+    var add = function (k, v, label) { if (!(k in out)) { out[k] = { d: label || k, v: 0 }; order.push(k); } out[k].v += v; };
+    var out = {};
+    while (day <= to && n++ < 800) {
+      var v = by[day] || 0;
+      if (group === 'week') add(bWeekStart(day), v);
+      else if (group === 'month') add(bYm(day), v, bMonthLabel(bYm(day)));
+      else add(day, v);
+      day = bAdd(day, 1);
+    }
+    return order.map(function (k) { return { d: out[k].d, v: Math.round(out[k].v * 100) / 100 }; });
+  }
+
+  // Everything the top cards need, for the month that contains `today`.
+  function bOverview(b, today) {
+    var ym = bYm(today), dom = +today.slice(8, 10), dim = bDim(ym), prev = bShift(ym, -1);
+    var spent = bSum(bMonth(b.tx, ym)), monthly = b.plan.monthly || null;
+    var prevSame = bSum(bMonth(b.tx, prev).filter(function (x) { return +x.d.slice(8, 10) <= dom; }));
+    return { ym: ym, dom: dom, dim: dim, left: dim - dom + 1, spent: spent, monthly: monthly,
+             remaining: monthly === null ? null : monthly - spent, pct: monthly ? spent / monthly * 100 : null,
+             prevSame: prevSame, prevFull: bSum(bMonth(b.tx, prev)), delta: prevSame > 0 ? (spent - prevSame) / prevSame * 100 : null,
+             avg: spent / dom, proj: spent / dom * dim };
+  }
+
+  // One goal measured over one month. kind 'cap': value should stay at or under limit. kind 'save': value should reach limit.
+  function bGoalMonth(g, b, ym) {
+    var cur = bMonth(b.tx, ym), empty = cur.length === 0;
+    var inCat = function (list) { return g.cat && g.cat !== 'all' ? list.filter(function (x) { return x.cat === g.cat; }) : list; };
+    if (g.type === 'cut') {
+      var base = bSum(inCat(bMonth(b.tx, bShift(ym, -1)))), val = bSum(inCat(cur)), lim = base * (1 - g.target / 100);
+      return { kind: 'cap', value: val, limit: lim, met: base > 0 && val <= lim, empty: empty, noBase: base <= 0 };
+    }
+    if (g.type === 'save') {
+      var saved = b.plan.monthly === null || b.plan.monthly === undefined ? 0 : b.plan.monthly - bSum(cur);
+      return { kind: 'save', value: saved, limit: g.target, met: saved >= g.target, empty: empty, noBase: !b.plan.monthly };
+    }
+    var list = inCat(cur);
+    if (g.type === 'subs') list = list.filter(function (x) { return x.recurring && !x.essential; });
+    if (g.type === 'cap_sub') {
+      var m = String(g.match || '').toLowerCase();
+      list = list.filter(function (x) { return m && (x.sub + ' ' + x.name).toLowerCase().indexOf(m) >= 0; });
+    }
+    var v = bSum(list);
+    return { kind: 'cap', value: v, limit: g.target, met: v <= g.target, empty: empty, noBase: false };
+  }
+
+  // Goals saved in the Sheet plus the two set in Planning (monthly savings goal, overall reduction %).
+  function bAllGoals(b) {
+    var out = [];
+    if (b.plan.save) out.push({ id: 'plan-save', type: 'save', cat: 'all', target: b.plan.save, title: 'Save ' + fm0(b.plan.save) + ' this month', fixed: true });
+    if (b.plan.reduce) out.push({ id: 'plan-reduce', type: 'cut', cat: 'all', target: b.plan.reduce, title: 'Cut total spending ' + b.plan.reduce + '% vs last month', fixed: true });
+    return out.concat(b.goals);
+  }
+
+  // Plain-language findings from the real transactions. Each: {tone: bad|warn|ok|info, title, body}.
+  function bInsights(b, today) {
+    var out = [], o = bOverview(b, today), tx = b.tx, ym = o.ym, cur = bMonth(tx, ym);
+    var add = function (tone, title, body) { out.push({ tone: tone, title: title, body: body }); };
+    if (!tx.length) return out;
+    var by = bByCat(cur), lim = b.plan.limits || {}, anyLimit = false;
+    BCATS.forEach(function (c) {
+      if (!lim[c]) return;
+      anyLimit = true;
+      var p = by[c] / lim[c] * 100;
+      if (p >= 100) add('bad', c + ' is over its limit', fm(by[c]) + ' spent against a ' + fm0(lim[c]) + ' limit: ' + fm(by[c] - lim[c]) + ' over.');
+      else if (p >= 75) add('warn', c + ' is at ' + Math.round(p) + '% of its limit', fm(lim[c] - by[c]) + ' left for the rest of the month.');
+    });
+    if (!anyLimit && o.spent > 0) {
+      var top = BCATS.slice().sort(function (x, y) { return by[y] - by[x]; })[0];
+      if (by[top] / o.spent > 0.5) add('info', top + ' is ' + Math.round(by[top] / o.spent * 100) + '% of this month\'s spending', 'Set a limit for it under Budget planning to get warnings.');
+    }
+    if (o.monthly) {
+      if (o.spent > o.monthly) add('bad', 'You are over your monthly budget', fm(o.spent - o.monthly) + ' over ' + fm0(o.monthly) + '.');
+      else {
+        add('info', 'You can spend ' + fm(o.remaining / o.left) + ' a day', 'That is ' + fm(o.remaining) + ' over the ' + o.left + ' day' + (o.left === 1 ? '' : 's') + ' left this month (today included).');
+        if (o.proj > o.monthly && o.dom >= 3) {
+          add('warn', 'At this pace you will go over budget', 'You average ' + fm(o.avg) + ' a day, which projects to ' + fm0(o.proj) + ' by month end: ' + fm0(o.proj - o.monthly) + ' over. Keep to ' + fm(o.remaining / o.left) + ' a day to stay under.');
+        }
+      }
+    }
+    var amounts = tx.map(function (x) { return x.amount; }), med = bMedian(amounts);
+    if (tx.length >= 6) {
+      cur.filter(function (x) { return x.amount >= Math.max(3 * med, 20); }).sort(function (x, y) { return y.amount - x.amount; }).slice(0, 2).forEach(function (x) {
+        add('warn', 'Unusually large: ' + x.name, fm(x.amount) + ' is ' + (x.amount / med).toFixed(1) + 'x your typical expense (' + fm(med) + ')' + (x.essential ? '.' : ' and it is nonessential.'));
+      });
+    }
+    var subs = tx.filter(function (x) { return x.recurring; }), seen = {}, subList = [];
+    subs.slice().sort(function (x, y) { return x.d < y.d ? 1 : -1; }).forEach(function (x) { var k = x.name.toLowerCase(); if (!seen[k]) { seen[k] = 1; subList.push(x); } });
+    var review = subList.filter(function (x) { return !x.essential; }), revTotal = bSum(review);
+    if (review.length) {
+      add('warn', review.length + ' nonessential subscription' + (review.length === 1 ? '' : 's') + ' to review', 'Together ' + fm(revTotal) + '/month (' + fm0(revTotal * 12) + '/year): ' +
+        review.slice(0, 4).map(function (x) { return x.name + ' ' + fm(x.amount); }).join(', ') + '. Cancel any you have not used lately.');
+    }
+    var non = BCATS.map(function (c) { return { c: c, v: bSum(cur.filter(function (x) { return x.cat === c && !x.essential; })) }; })
+      .filter(function (x) { return x.v > 0; }).sort(function (x, y) { return y.v - x.v; }).slice(0, 2);
+    non.forEach(function (x) {
+      add('info', 'Cutting ' + x.c + ' extras by 20% saves ' + fm(x.v * 0.2), 'Nonessential ' + x.c + ' spending is ' + fm(x.v) + ' this month: ' + fm0(x.v * 0.2 * 12) + ' over a year at that rate.');
+    });
+    var months = [], mm = bShift(ym, -1);
+    for (var i = 0; i < 6; i++, mm = bShift(mm, -1)) { var t = bSum(bMonth(tx, mm)); if (t > 0) months.push(t); }
+    if (months.length) {
+      var typical = bMedian(months.slice(0, 3)), rec = typical * 0.9;
+      add('info', 'Suggested limit: ' + fm0(rec) + '/month (' + fm0(rec * 7 / 30.4) + '/week)', 'Your typical month is ' + fm0(typical) + ', so this is 10% under it, a cut you can actually hold.' +
+        (o.monthly && o.monthly < rec ? ' Your ' + fm0(o.monthly) + ' budget is stricter than that.' : ''));
+    }
+    if (o.prevSame > 0 && o.spent > 0) {
+      var d = o.delta;
+      if (d <= -3) add('ok', 'Spending is down ' + Math.round(-d) + '% vs this point last month', fm0(o.spent) + ' so far against ' + fm0(o.prevSame) + ' by day ' + o.dom + ' last month.');
+      else if (d >= 3) add('warn', 'Spending is up ' + Math.round(d) + '% vs this point last month', fm0(o.spent) + ' so far against ' + fm0(o.prevSame) + ' by day ' + o.dom + ' last month.');
+      else add('info', 'Spending is flat vs last month', fm0(o.spent) + ' so far against ' + fm0(o.prevSame) + ' at this point last month.');
+    }
+    var share = function (m) { var l = bMonth(tx, m), t = bSum(l); return t > 0 ? bSum(l.filter(function (x) { return !x.essential; })) / t * 100 : null; };
+    var s1 = share(bShift(ym, -1)), s2 = share(bShift(ym, -2));
+    if (s1 !== null && s2 !== null && Math.abs(s1 - s2) >= 3) {
+      add(s1 < s2 ? 'ok' : 'warn', 'Nonessential share ' + (s1 < s2 ? 'fell' : 'rose'), 'From ' + Math.round(s2) + '% to ' + Math.round(s1) + '% of spending between the last two full months.');
+    }
+    return out;
+  }
+  // Latest charge per recurring expense name = your monthly subscriptions.
+  function bSubs(b) {
+    var seen = {}, list = [];
+    b.tx.filter(function (x) { return x.recurring; }).sort(function (x, y) { return x.d < y.d ? 1 : -1; }).forEach(function (x) { var k = x.name.toLowerCase(); if (!seen[k]) { seen[k] = 1; list.push(x); } });
+    return list;
+  }
+  /* END-BUDGET-CALC */
+
+  /* BUDGET-UI */
+  var BUD = { range: 'month', from: '', to: '', group: 'day', cat: '', q: '', fcat: '', fess: '', frec: '', ffrom: '', fto: '', fmin: '', fmax: '', sort: 'new', form: null, gform: false };
+  var BCOL = { School: 'blue', Personal: 'pink', Content: 'violet', Miscellaneous: 'amber' };
+  function bData() { var s = DATA.sections.filter(function (x) { return x.id === 'budget'; })[0]; return s ? s.budget : null; }
+  function bSave(body) { send(Object.assign({ action: 'budget' }, body), function () {}, function (err) { alert('Could not save: ' + err.message); load(); }); }
+  function bId() { return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function bOpts(list, sel) { return list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === sel ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); }
+  function bCatOpts(sel, all) { return bOpts((all ? [['', all]] : []).concat(BCATS.map(function (c) { return [c, c]; })), sel); }
+
+  // ----- tracker rows -----
+  function bTxRow(x) {
+    var tags = [x.cat].concat(x.sub ? [x.sub] : []).concat([x.essential ? 'Essential' : 'Nonessential', x.recurring ? 'Recurring' : 'One-time']);
+    return '<div class="btx" style="--c:' + cvar(BCOL[x.cat] || 'gray') + '"><div class="grow"><div class="t">' + esc(x.name) + '</div><div class="s">' +
+      esc(short(x.d + 'T12:00')) + ' · ' + esc(tags.join(' · ')) + '</div>' + (x.note ? '<div class="s dim">' + esc(x.note) + '</div>' : '') + '</div>' +
+      '<div class="r">' + fm(x.amount) + '</div><button class="bi" onclick="bEdit(\'' + x.id + '\')" aria-label="Edit">' + icon('edit') + '</button>' +
+      '<button class="bi" onclick="bDel(\'' + x.id + '\')" aria-label="Delete">' + icon('x') + '</button></div>';
+  }
+  function bFiltered(b) {
+    var q = BUD.q.trim().toLowerCase(), mn = parseFloat(BUD.fmin), mx = parseFloat(BUD.fmax);
+    var list = b.tx.filter(function (x) {
+      if (q && (x.name + ' ' + x.sub + ' ' + x.note + ' ' + x.cat).toLowerCase().indexOf(q) < 0) return false;
+      if (BUD.fcat && x.cat !== BUD.fcat) return false;
+      if (BUD.fess && (BUD.fess === 'e') !== x.essential) return false;
+      if (BUD.frec && (BUD.frec === 'r') !== x.recurring) return false;
+      if (BUD.ffrom && x.d < BUD.ffrom) return false;
+      if (BUD.fto && x.d > BUD.fto) return false;
+      if (!isNaN(mn) && x.amount < mn) return false;
+      if (!isNaN(mx) && x.amount > mx) return false;
+      return true;
+    });
+    var by = { new: function (a, c) { return a.d < c.d ? 1 : -1; }, old: function (a, c) { return a.d > c.d ? 1 : -1; },
+               high: function (a, c) { return c.amount - a.amount; }, low: function (a, c) { return a.amount - c.amount; },
+               name: function (a, c) { return a.name.toLowerCase() < c.name.toLowerCase() ? -1 : 1; } };
+    return list.sort(by[BUD.sort] || by.new);
+  }
+  function bList() {
+    var b = bData(), list = bFiltered(b);
+    if (!b.tx.length) return empty('No expenses yet. Use Add expense to log your first one.');
+    if (!list.length) return empty('Nothing matches those filters.');
+    return '<div class="muted" style="font-size:13px;margin-bottom:6px">' + list.length + ' expense' + (list.length === 1 ? '' : 's') + ' · ' + fm(bSum(list)) + '</div>' +
+      list.slice(0, 200).map(bTxRow).join('') + (list.length > 200 ? empty('Showing the newest 200. Narrow the filters to see more.') : '');
+  }
+  function bFilter(k, v) { BUD[k] = v; $('bud-list').innerHTML = bList(); }
+  function bForm(b) {
+    var t = BUD.form === 'new' ? null : b.tx.filter(function (x) { return x.id === BUD.form; })[0];
+    t = t || { d: DATA.today, cat: 'Personal', essential: false, recurring: false, name: '', amount: '', sub: '', note: '' };
+    var subs = {};
+    b.tx.forEach(function (x) { if (x.sub) subs[x.sub] = 1; });
+    return '<div class="bf"><div class="f2"><label>Name<input id="bf-name" value="' + esc(t.name) + '" maxlength="120" placeholder="e.g. Chipotle"></label>' +
+      '<label>Amount ($)<input id="bf-amount" type="number" min="0" step="0.01" inputmode="decimal" value="' + esc(t.amount) + '"></label></div>' +
+      '<div class="f2"><label>Date<input id="bf-date" type="date" value="' + esc(t.d) + '"></label>' +
+      '<label>Category<select id="bf-cat">' + bCatOpts(t.cat) + '</select></label></div>' +
+      '<div class="f2"><label>Subcategory (optional)<input id="bf-sub" list="bf-subs" value="' + esc(t.sub) + '" maxlength="60" placeholder="e.g. Eating out"><datalist id="bf-subs">' +
+      Object.keys(subs).map(function (s) { return '<option value="' + esc(s) + '">'; }).join('') + '</datalist></label>' +
+      '<label>Type<select id="bf-ess">' + bOpts([['n', 'Nonessential'], ['e', 'Essential']], t.essential ? 'e' : 'n') + '</select></label></div>' +
+      '<div class="f2"><label>How often<select id="bf-rec">' + bOpts([['o', 'One-time'], ['r', 'Recurring (monthly)']], t.recurring ? 'r' : 'o') + '</select></label>' +
+      '<label>Notes (optional)<input id="bf-note" value="' + esc(t.note) + '" maxlength="300"></label></div>' +
+      '<div class="acts"><button class="btn" onclick="bSubmit()">' + (BUD.form === 'new' ? 'Add expense' : 'Save changes') + '</button>' +
+      '<button class="btn ghost" onclick="BUD.form=null;route()">Cancel</button></div></div>';
+  }
+  function bSubmit() {
+    var b = bData(), name = $('bf-name').value.trim(), amount = Math.round(parseFloat($('bf-amount').value) * 100) / 100, d = $('bf-date').value;
+    if (!name) return alert('Give the expense a name.');
+    if (!(amount > 0)) return alert('Enter an amount above 0.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return alert('Pick a date.');
+    var isNew = BUD.form === 'new';
+    var t = { id: isNew ? bId() : BUD.form, d: d, name: name, amount: amount, cat: $('bf-cat').value, sub: $('bf-sub').value.trim(),
+              essential: $('bf-ess').value === 'e', recurring: $('bf-rec').value === 'r', note: $('bf-note').value.trim() };
+    b.tx = b.tx.filter(function (x) { return x.id !== t.id; }).concat([t]);
+    bSave({ op: isNew ? 'add' : 'edit', tx: { id: t.id, date: d, d: d, name: name, amount: amount, cat: t.cat, sub: t.sub, essential: t.essential, recurring: t.recurring, note: t.note } });
+    BUD.form = null; route();
+  }
+  function bEdit(id) { BUD.form = id; route(); var f = $('bf-name'); if (f) { f.scrollIntoView({ block: 'center' }); f.focus(); } }
+  function bDel(id) {
+    var b = bData(), t = b.tx.filter(function (x) { return x.id === id; })[0];
+    if (!t || !confirm('Delete "' + t.name + '" (' + fm(t.amount) + ')?')) return;
+    b.tx = b.tx.filter(function (x) { return x.id !== id; });
+    bSave({ op: 'delete', tx: { id: id } }); route();
+  }
+
+  // ----- planning -----
+  function bPlan(key, val) {
+    var b = bData(), v = String(val).trim() === '' ? null : parseFloat(val);
+    if (v !== null && !(v >= 0)) return alert('Enter a number.');
+    if (key.indexOf('limit:') === 0) { if (v) b.plan.limits[key.slice(6)] = v; else delete b.plan.limits[key.slice(6)]; }
+    else b.plan[key] = v;
+    bSave({ op: 'plan', key: key, value: v === null ? '' : v }); route();
+  }
+  function bBar(p) { return '<div class="pbar"><i class="' + (p >= 100 ? 'bad' : p >= 90 ? 'hot' : p >= 75 ? 'warn' : 'ok') + '" style="width:' + Math.min(100, p).toFixed(1) + '%"></i></div>'; }
+  function bPlanCard(b, o, by) {
+    var lim = b.plan.limits, alloc = 0, warnings = [];
+    var rowsHtml = BCATS.map(function (c) {
+      var l = lim[c] || 0, p = l ? by[c] / l * 100 : 0;
+      alloc += l;
+      var msg = !l ? '<span class="dim">no limit</span>' : p >= 100 ? '<span class="bad">Over limit by ' + fm(by[c] - l) + '</span>' : p >= 90 ? '<span style="color:var(--orange)">90% reached</span>' : p >= 75 ? '<span class="warn">75% reached</span>' : '<span class="ok">' + fm(l - by[c]) + ' left</span>';
+      if (l && p >= 75) warnings.push(c + (p >= 100 ? ' is over its limit' : ' is at ' + Math.round(p) + '%'));
+      return '<div class="plan"><div class="ph"><span class="cd" style="background:' + cvar(BCOL[c]) + '"></span><b>' + c + '</b><span class="muted">' + fm(by[c]) + (l ? ' of ' : '') + '</span>' +
+        '<input class="num" type="number" min="0" step="1" inputmode="decimal" placeholder="Limit $" value="' + (l || '') + '" onchange="bPlan(\'limit:' + c + '\', this.value)" aria-label="' + c + ' limit"></div>' +
+        (l ? bBar(p) : '') + '<div class="pm">' + msg + (l ? '<span class="dim">' + Math.round(p) + '%</span>' : '') + '</div></div>';
+    }).join('');
+    var m = b.plan.monthly;
+    var head = '<div class="plan"><div class="ph"><b>Maximum monthly budget</b><input class="num" type="number" min="0" step="1" inputmode="decimal" placeholder="Set $" value="' + (m || '') + '" onchange="bPlan(\'monthly\', this.value)" aria-label="Maximum monthly budget"></div>' +
+      (m ? bBar(o.pct) + '<div class="pm"><span class="' + (o.pct >= 100 ? 'bad' : o.pct >= 75 ? 'warn' : 'ok') + '">' + (o.remaining >= 0 ? fm(o.remaining) + ' left' : fm(-o.remaining) + ' over') + '</span><span class="dim">' + Math.round(o.pct) + '%</span></div>' : '<div class="pm dim">Set a budget to track what is left each month.</div>') + '</div>';
+    if (m && o.pct >= 75) warnings.unshift('Total budget is at ' + Math.round(o.pct) + '%');
+    var banner = warnings.length ? '<div class="warnbox">' + icon('x') + '<span>' + esc(warnings.join(' · ')) + '</span></div>' : '';
+    var note = m && alloc > m ? '<div class="pm"><span class="warn">Category limits add up to ' + fm0(alloc) + ', above your ' + fm0(m) + ' budget.</span></div>' : '';
+    var goals = '<div class="plan"><div class="ph"><b>Monthly savings goal</b><input class="num" type="number" min="0" step="1" inputmode="decimal" placeholder="Save $" value="' + (b.plan.save || '') + '" onchange="bPlan(\'save\', this.value)"></div>' +
+      '<div class="ph" style="margin-top:8px"><b>Cut total spending by</b><input class="num" type="number" min="0" max="100" step="1" inputmode="decimal" placeholder="%" value="' + (b.plan.reduce || '') + '" onchange="bPlan(\'reduce\', this.value)"></div>' +
+      '<div class="pm dim">Both show up under Spending goals with progress.</div></div>';
+    return banner + head + rowsHtml + note + goals;
+  }
+
+  // ----- distribution -----
+  function bDonut(by, total) {
+    var R = 52, C = 2 * Math.PI * R, off = 0, segs = '';
+    BCATS.forEach(function (c) {
+      if (!by[c]) return;
+      var len = by[c] / total * C;
+      segs += '<circle class="dn" cx="70" cy="70" r="' + R + '" fill="none" stroke="' + cvar(BCOL[c]) + '" stroke-width="22" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) +
+        '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 70 70)" opacity="' + (BUD.cat && BUD.cat !== c ? .3 : 1) + '" onclick="bPick(\'' + c + '\')"><title>' + c + ': ' + fm(by[c]) + '</title></circle>';
+      off += len;
+    });
+    return '<svg class="donut" viewBox="0 0 140 140" role="img" aria-label="Spending by category">' + segs +
+      '<text x="70" y="66" text-anchor="middle" class="dl">TOTAL</text><text x="70" y="84" text-anchor="middle" class="dv">' + esc(fm0(total)) + '</text></svg>';
+  }
+  function bPick(c) { BUD.cat = BUD.cat === c ? '' : c; route(); }
+  function bDistCard(b, from, to) {
+    var inR = bInRange(b.tx, from, to), by = bByCat(inR), total = bSum(inR);
+    if (!total) return card('Spending distribution', empty('No spending in this range yet.'), 'green');
+    var legend = BCATS.map(function (c) {
+      return '<button class="lg' + (BUD.cat === c ? ' on' : '') + '" onclick="bPick(\'' + c + '\')" style="--c:' + cvar(BCOL[c]) + '"><i></i><span>' + c + '</span><b>' + fm(by[c]) + '</b><em>' + Math.round(by[c] / total * 100) + '%</em></button>';
+    }).join('');
+    var list = BUD.cat ? '<div class="sub"><div class="ch2"><h3 class="label">' + esc(BUD.cat) + ' expenses</h3><button class="btn ghost sm" onclick="BUD.cat=\'\';route()">Clear</button></div>' +
+      (inR.filter(function (x) { return x.cat === BUD.cat; }).sort(function (x, y) { return x.d < y.d ? 1 : -1; }).map(bTxRow).join('') || empty('Nothing in ' + BUD.cat + ' for this range.')) + '</div>' : '<div class="muted" style="font-size:13px;margin-top:10px">Tap a category to see its expenses.</div>';
+    return card('Spending distribution', '<div class="dwrap">' + bDonut(by, total) + '<div class="legend2">' + legend + '</div></div>' + list, 'green');
+  }
+
+  // ----- analytics -----
+  function bAnalytics(b, from, to, o) {
+    var inR = bInRange(b.tx, from, to), c = 'green';
+    var trend = bSeries(inR, from, to, BUD.group), tt = bSum(inR);
+    var sel = '<select class="sel" aria-label="Group by" onchange="BUD.group=this.value;route()">' + bOpts([['day', 'Daily'], ['week', 'Weekly'], ['month', 'Monthly']], BUD.group) + '</select>';
+    var money0 = function (v) { return fm0(v); };
+    var trendCard = '<div class="card" style="--c:var(--green)"><div class="ch2"><h3 class="label">Spending trend</h3>' + sel + '</div>' +
+      (tt && trend.length > 1 ? bars(trend, 'var(--green)', '', { y: 'Spent ($)', fmt: money0, x: BUD.group === 'day' ? 'Day' : BUD.group === 'week' ? 'Week starting' : 'Month' }) : empty(tt ? 'Not enough days in this range to chart.' : 'No spending in this range yet.')) + '</div>';
+    var mo = [], m = bShift(o.ym, -5);
+    for (var i = 0; i < 6; i++, m = bShift(m, 1)) mo.push({ d: bMonthLabel(m), v: bSum(bMonth(b.tx, m)) });
+    var momCard = card('Month over month', mo.some(function (x) { return x.v; }) ? bars(mo, 'var(--green)', '', { y: 'Spent ($)', fmt: money0, x: 'Month' }) : empty('No spending recorded yet.'), c);
+    var by = bByCat(bMonth(b.tx, o.ym)), lim = b.plan.limits, any = BCATS.some(function (k) { return lim[k]; });
+    var vs = BCATS.map(function (k) {
+      var l = lim[k] || 0, top = Math.max(l, by[k], 1);
+      return '<div class="vs"><div class="vh"><b>' + k + '</b><span>' + fm0(by[k]) + (l ? ' of ' + fm0(l) : '') + '</span></div>' +
+        '<div class="vb"><i style="width:' + (by[k] / top * 100).toFixed(1) + '%;background:' + cvar(BCOL[k]) + '"></i>' + (l ? '<u style="left:' + (l / top * 100).toFixed(1) + '%"></u>' : '') + '</div></div>';
+    }).join('');
+    var vsCard = card('Actual vs planned · this month', (any ? '' : '<div class="muted" style="font-size:13px;margin-bottom:8px">No limits set yet, so only actual spending shows.</div>') + vs +
+      '<div class="muted" style="font-size:12px;margin-top:6px">The tick marks each category\'s limit.</div>', c);
+    var ess = bSum(inR.filter(function (x) { return x.essential; })), non = tt - ess;
+    var enCard = card('Essential vs nonessential', tt ? '<div class="split"><i style="width:' + (ess / tt * 100).toFixed(1) + '%;background:var(--blue)"></i><i style="width:' + (non / tt * 100).toFixed(1) + '%;background:var(--pink)"></i></div>' +
+      '<div class="two2"><div><span class="cd" style="background:var(--blue)"></span>Essential<div class="bigv">' + fm(ess) + '</div><span class="muted">' + Math.round(ess / tt * 100) + '%</span></div>' +
+      '<div><span class="cd" style="background:var(--pink)"></span>Nonessential<div class="bigv">' + fm(non) + '</div><span class="muted">' + Math.round(non / tt * 100) + '%</span></div></div>' : empty('No spending in this range yet.'), c);
+    var big = inR.slice().sort(function (x, y) { return y.amount - x.amount; }).slice(0, 5).map(function (x) {
+      return { title: x.name, sub: short(x.d + 'T12:00') + ' · ' + x.cat + (x.sub ? ' · ' + x.sub : ''), right: fm(x.amount), color: cvar(BCOL[x.cat]) };
+    });
+    var bigCard = card('Largest expenses', rows(big, 'No spending in this range yet.'), c);
+    var rec = bSubs(b), recTotal = bSum(rec);
+    var recShare = rec.length ? '<div class="muted" style="font-size:13px;margin-bottom:8px">' + [o.monthly ? Math.round(recTotal / o.monthly * 100) + '% of your ' + fm0(o.monthly) + ' budget' : '', o.prevFull || o.spent ? Math.round(recTotal / Math.max(o.prevFull, o.spent, 1) * 100) + '% of a typical month of spending' : '', fm0(recTotal * 12) + ' a year'].filter(String).join(' · ') + '</div>' : '';
+    var recCard = card('Recurring & subscriptions' + (rec.length ? ' · ' + fm(recTotal) + '/mo' : ''), recShare + rows(rec.map(function (x) {
+      return { title: x.name, sub: x.cat + (x.sub ? ' · ' + x.sub : '') + ' · ' + (x.essential ? 'Essential' : 'Nonessential') + ' · last ' + short(x.d + 'T12:00'), right: fm(x.amount) + '/mo', color: cvar(BCOL[x.cat]) };
+    }), 'No recurring expenses yet. Mark an expense as recurring to list it here.'), c);
+    return '<div class="grid2">' + trendCard + momCard + vsCard + enCard + bigCard + recCard + '</div>';
+  }
+
+  // ----- insights & goals -----
+  function bInsightsCard(b) {
+    var list = bInsights(b, DATA.today);
+    return card('Smart spending insights', list.length ? list.map(function (x) {
+      return '<div class="ins ' + x.tone + '"><i></i><div><div class="t">' + esc(x.title) + '</div><div class="s">' + esc(x.body) + '</div></div></div>';
+    }).join('') : empty('Add a few expenses and personalised tips show up here.'), 'green');
+  }
+  function bGoalAdd() {
+    var type = $('bg-type').value, cat = $('bg-cat').value || 'all', target = parseFloat($('bg-target').value), match = $('bg-match').value.trim();
+    if (!(target > 0)) return alert('Enter a target above 0.');
+    if (type === 'cap_sub' && !match) return alert('Say what to track, like "eating out".');
+    var cn = cat === 'all' ? 'total' : cat;
+    var title = type === 'cut' ? 'Cut ' + cn + ' spending ' + target + '% vs last month' : type === 'cap' ? 'Keep ' + cn + ' under ' + fm0(target) + ' a month'
+      : type === 'cap_sub' ? 'Spend under ' + fm0(target) + ' a month on ' + match : type === 'subs' ? 'Keep nonessential subscriptions under ' + fm0(target) + ' a month' : 'Save ' + fm0(target) + ' each month';
+    var g = { id: bId(), type: type, title: title, cat: cat, match: type === 'cap_sub' ? match : '', target: target, created: DATA.today };
+    bData().goals.push(g); BUD.gform = false;
+    bSave({ op: 'goal', goal: g }); route();
+  }
+  function bGoalDel(id) {
+    var b = bData(), g = b.goals.filter(function (x) { return x.id === id; })[0];
+    if (!g || !confirm('Delete the goal "' + g.title + '"?')) return;
+    b.goals = b.goals.filter(function (x) { return x.id !== id; });
+    bSave({ op: 'goal_delete', id: id }); route();
+  }
+  function bGoalForm() {
+    return '<div class="bf"><div class="f2"><label>Goal<select id="bg-type" onchange="$(\'bg-match-l\').hidden=this.value!==\'cap_sub\'">' + bOpts([['cut', 'Reduce spending by a %'], ['cap', 'Keep a category under $ a month'],
+      ['cap_sub', 'Keep one kind of spending under $ (e.g. eating out)'], ['subs', 'Cut nonessential subscriptions to under $'], ['save', 'Save $ this month']], 'cut') + '</select></label>' +
+      '<label>Category<select id="bg-cat">' + bCatOpts('', 'All spending') + '</select></label></div>' +
+      '<div class="f2"><label>Target (% for reduce, $ for the rest)<input id="bg-target" type="number" min="0" step="1" inputmode="decimal"></label>' +
+      '<label id="bg-match-l" hidden>Track expenses whose name or subcategory has<input id="bg-match" maxlength="60" placeholder="eating out"></label></div>' +
+      '<div class="acts"><button class="btn" onclick="bGoalAdd()">Add goal</button><button class="btn ghost" onclick="BUD.gform=false;route()">Cancel</button></div></div>';
+  }
+  function bGoalsCard(b, o) {
+    var goals = bAllGoals(b);
+    var body = goals.length ? goals.map(function (g) {
+      var m = bGoalMonth(g, b, o.ym), pct, state, txt;
+      if (m.noBase) { pct = 0; state = 'idle'; txt = g.type === 'save' ? 'Set a monthly budget to track savings.' : 'No spending last month to compare against yet.'; }
+      else if (m.kind === 'save') { pct = Math.max(0, m.value / m.limit * 100); state = m.met ? 'ok' : 'warn'; txt = fm0(Math.max(0, m.value)) + ' saved of ' + fm0(m.limit) + (m.met ? ' · on track' : ' · keep spending down'); }
+      else { pct = m.limit > 0 ? m.value / m.limit * 100 : (m.value > 0 ? 100 : 0); state = pct >= 100 ? 'bad' : pct >= 75 ? 'warn' : 'ok'; txt = fm0(m.value) + ' of ' + fm0(m.limit) + ' allowed' + (m.met ? '' : ' · over by ' + fm0(m.value - m.limit)); }
+      var hist = '', mm = bShift(o.ym, -1), made = String(g.created || '').slice(0, 7);
+      for (var i = 0; i < 5; i++, mm = bShift(mm, -1)) {
+        if (made && mm < made) break;
+        var h = bGoalMonth(g, b, mm), na = h.empty || h.noBase;
+        hist = '<span class="hm ' + (na ? 'na' : h.met ? 'ok' : 'bad') + '" title="' + esc(bMonthLabel(mm)) + '">' + esc(bMonthLabel(mm)) + ' ' + (na ? '–' : h.met ? '✓' : '✗') + '</span>' + hist;
+      }
+      return '<div class="goal"><div class="ph"><b>' + esc(g.title) + '</b>' + (g.fixed ? '<span class="dim" style="font-size:12px">set in Planning</span>' : '<button class="bi" onclick="bGoalDel(\'' + esc(g.id) + '\')" aria-label="Delete goal">' + icon('x') + '</button>') + '</div>' +
+        bBar(state === 'idle' ? 0 : Math.min(pct, 100)) + '<div class="pm"><span class="' + state + '">' + esc(txt) + '</span></div>' + (hist ? '<div class="hist">' + hist + '</div>' : '') + '</div>';
+    }).join('') : empty('No goals yet. Try "Reduce personal spending by 20%" or "Save $200 this month".');
+    return card('Spending goals', body + (BUD.gform ? bGoalForm() : '<div class="acts"><button class="btn" onclick="BUD.gform=true;route()">Add a goal</button></div>'), 'green');
+  }
+
+  // ----- the page -----
+  function budgetPage(s) {
+    var b = s.budget, head = pageHead(s.name, 'Home /', '#/'), today = DATA.today, o = bOverview(b, today);
+    var rg = bRange(BUD.range, today, BUD.from, BUD.to), by = bByCat(bMonth(b.tx, o.ym));
+    var cards = [
+      { label: 'Spent this month', value: fm(o.spent), color: 'green', sub: o.dom + ' day' + (o.dom === 1 ? '' : 's') + ' in' },
+      { label: 'Monthly budget', value: o.monthly ? fm0(o.monthly) : 'Not set', color: 'blue', sub: o.monthly ? '' : 'set one under Planning' },
+      { label: 'Remaining', value: o.monthly ? fm(o.remaining) : '-', color: o.monthly && o.remaining < 0 ? 'red' : 'teal', cls: '', sub: o.monthly && o.remaining < 0 ? 'over budget' : '' },
+      { label: 'Budget used', value: o.pct === null ? '-' : Math.round(o.pct) + '%', color: o.pct >= 100 ? 'red' : o.pct >= 75 ? 'amber' : 'green', sub: '' },
+      { label: 'Vs last month', value: o.delta === null ? '-' : (o.delta > 0 ? '+' : '') + Math.round(o.delta) + '%', color: o.delta === null ? 'gray' : o.delta > 0 ? 'red' : 'green',
+        sub: o.delta === null ? 'no data for last month' : fm0(o.prevSame) + ' same days last month' },
+      { label: 'Subscriptions', value: bSubs(b).length ? fm0(bSum(bSubs(b))) + '/mo' : '-', color: 'cyan', sub: !bSubs(b).length ? 'mark expenses as recurring' : o.monthly ? Math.round(bSum(bSubs(b)) / o.monthly * 100) + '% of your budget' : fm0(bSum(bSubs(b)) * 12) + ' a year' },
+      { label: 'Average per day', value: fm(o.avg), color: 'violet', sub: '' },
+      { label: 'Projected month end', value: fm0(o.proj), color: o.monthly && o.proj > o.monthly ? 'red' : 'orange', sub: o.monthly ? 'budget ' + fm0(o.monthly) : 'at this pace' }
+    ];
+    var intro = b.tx.length ? '' : '<div class="card" style="margin-bottom:16px;--c:var(--green)">' + empty('Nothing tracked yet. Add your first expense below and everything here fills in. No sample data is used.') + '</div>';
+    var rangeBar = '<div class="rangebar"><span class="label">Range</span><div class="seg" style="--c:var(--green)">' + [['week', '7D'], ['month', 'Month'], ['year', 'Year'], ['custom', 'Custom']].map(function (r) {
+      return '<button class="' + (BUD.range === r[0] ? 'on' : '') + '" onclick="BUD.range=\'' + r[0] + '\';route()">' + r[1] + '</button>'; }).join('') + '</div>' +
+      (BUD.range === 'custom' ? '<input class="dt" type="date" value="' + esc(rg[0]) + '" onchange="BUD.from=this.value;route()"><input class="dt" type="date" value="' + esc(rg[1]) + '" onchange="BUD.to=this.value;route()">' : '') +
+      '<span class="muted" style="font-size:12px">' + esc(rg[0]) + ' to ' + esc(rg[1]) + ' · applies to distribution and analytics</span></div>';
+    var filters = '<div class="filters"><input class="fi grow" type="search" placeholder="Search expenses" value="' + esc(BUD.q) + '" oninput="bFilter(\'q\',this.value)">' +
+      '<select class="sel" onchange="bFilter(\'fcat\',this.value)">' + bCatOpts(BUD.fcat, 'All categories') + '</select>' +
+      '<select class="sel" onchange="bFilter(\'fess\',this.value)">' + bOpts([['', 'Any type'], ['e', 'Essential'], ['n', 'Nonessential']], BUD.fess) + '</select>' +
+      '<select class="sel" onchange="bFilter(\'frec\',this.value)">' + bOpts([['', 'One-time + recurring'], ['r', 'Recurring'], ['o', 'One-time']], BUD.frec) + '</select>' +
+      '<select class="sel" onchange="bFilter(\'sort\',this.value)">' + bOpts([['new', 'Newest first'], ['old', 'Oldest first'], ['high', 'Highest amount'], ['low', 'Lowest amount'], ['name', 'Name A-Z']], BUD.sort) + '</select>' +
+      '<input class="dt" type="date" title="From" value="' + esc(BUD.ffrom) + '" onchange="bFilter(\'ffrom\',this.value)"><input class="dt" type="date" title="To" value="' + esc(BUD.fto) + '" onchange="bFilter(\'fto\',this.value)">' +
+      '<input class="dt" type="number" min="0" placeholder="Min $" value="' + esc(BUD.fmin) + '" oninput="bFilter(\'fmin\',this.value)"><input class="dt" type="number" min="0" placeholder="Max $" value="' + esc(BUD.fmax) + '" oninput="bFilter(\'fmax\',this.value)"></div>';
+    var tracker = '<div class="card" style="--c:var(--green);margin-bottom:16px"><div class="ch2"><h3 class="label">Expense tracker</h3>' +
+      (BUD.form ? '' : '<button class="btn" onclick="BUD.form=\'new\';route()">Add expense</button>') + '</div>' +
+      (BUD.form ? bForm(b) : '') + filters + '<div id="bud-list">' + bList() + '</div></div>';
+    return head + statTiles(cards, s.color) + intro +
+      rangeBar + '<div class="grid2">' + bDistCard(b, rg[0], rg[1]) + card('Budget planning · this month', bPlanCard(b, o, by), 'green') + '</div>' +
+      bAnalytics(b, rg[0], rg[1], o) + tracker + bInsightsCard(b) + '<div style="height:16px"></div>' + bGoalsCard(b, o);
+  }
+  /* END-BUDGET-UI */
+
   function route() {
     if (!DATA) return;
     var parts = location.hash.replace(/^#\/?/, '').split('/');
