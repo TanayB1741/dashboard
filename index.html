@@ -1089,7 +1089,7 @@
     if (v !== null && !(v >= 0)) return alert('Enter a number.');
     if (key.indexOf('limit:') === 0) { if (v) b.plan.limits[key.slice(6)] = v; else delete b.plan.limits[key.slice(6)]; }
     else b.plan[key] = v;
-    bSave({ op: 'plan', key: key, value: v === null ? '' : v }); route();
+    bSave({ op: 'plan', setting: key, value: v === null ? '' : v }); route();
   }
   function bBar(p) { return '<div class="pbar"><i class="' + (p >= 100 ? 'bad' : p >= 90 ? 'hot' : p >= 75 ? 'warn' : 'ok') + '" style="width:' + Math.min(100, p).toFixed(1) + '%"></i></div>'; }
   function bPlanCard(b, o, by) {
