@@ -329,9 +329,8 @@
   .strip.three .cell .label { width: 100%; }
   .strip.three .big { font-size: 28px; margin: 0; }
   .strip.three .cell .muted { font-size: 13px; }
-  .tiles.home { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  @media (max-width: 1000px) { .tiles.home { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tiles.home .tile:last-child:nth-child(3n+1) { grid-column: span 3; } }
-  @media (max-width: 640px) { .tiles.home { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tiles.home .tile:last-child:nth-child(3n+1) { grid-column: auto; } .tiles.home .tile:last-child:nth-child(odd) { grid-column: span 2; } }
+  .tiles.home { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 640px) { .tiles.home { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tiles.home .tile:last-child:nth-child(odd) { grid-column: span 2; } }
   /* --- v12: plainer labels, shorter tiles, one-line to-do notes --- */
   .label, .day h4, .tile .val small, .pill, .legend, .more-link { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; text-transform: none; letter-spacing: 0; }
   .label { font-size: 14px; } .tile .val small, .plat .main small { font-size: 13px; } .pill { font-size: 12px; }
@@ -706,7 +705,8 @@
       (nx && nx.day !== 'Today' ? nextUp : '') + (soon.length ? card('Due soon', rows(soon)) : '');
     var top = '<div class="two home-top">' + card('To-do today', checklist(d.todayList, 'All done for today.'), 'green') + '<div class="stack">' + side + '</div></div>';
     var week = '<div class="label sec-title">Rest of the week</div>' + weekView(d.week.slice(1)) + '<div style="height:26px"></div>';
-    var t = '<div class="label sec-title">Sections</div><div class="tiles home">' + d.sections.map(function (s) {
+    var t = '<div class="label sec-title">Sections</div><div class="tiles home">' + d.sections.filter(topLevel).map(function (s) {
+      if (s.id === 'ugc') return ugcTile(s);
       var v = s.headline.compact && s.headline.value !== '-' ? num(+s.headline.value) : s.headline.value;
       var spark = s.kind === 'brand' ? bars(sumByDay(s.platforms, 28), cvar(s.color), 'spark') : '';
       return tile('#/' + s.id, s.color, s.icon, s.name, v, s.headline.label, s.summary, s.badge, s.tone, spark);
@@ -714,9 +714,31 @@
     return top + strip + week + t;
   }
 
+  var PARENT = { educato: 'ugc' }; // sections shown inside another section instead of on Home and the dock
+  function topLevel(x) { return !PARENT[x.id]; }
+  function ugcParts(ugc) {
+    var edu = DATA.sections.filter(function (x) { return x.id === 'educato'; })[0];
+    return [{ name: 'Higgsfield', href: '#/ugc/higgsfield', s: ugc }].concat(edu ? [{ name: 'Educato', href: '#/educato', s: edu }] : []);
+  }
+  function followers(s) { return s.headline.value === '-' ? '-' : num(+s.headline.value); }
+  function ugcTile(ugc) {
+    var list = ugcParts(ugc), known = list.filter(function (x) { return x.s.headline.value !== '-'; });
+    var plats = [].concat.apply([], list.map(function (x) { return x.s.platforms; }));
+    return tile('#/ugc', ugc.color, ugc.icon, ugc.name, known.length ? num(known.reduce(function (n, x) { return n + +x.s.headline.value; }, 0)) : '-', 'followers',
+      list.map(function (x) { return x.name + ' ' + followers(x.s); }).join(' · '), ugc.badge, ugc.tone, bars(sumByDay(plats, 28), cvar(ugc.color), 'spark'));
+  }
+  function ugcHub(ugc) {
+    return pageHead(ugc.name, 'Home /', '#/') + tiles(ugcParts(ugc).map(function (x) {
+      return tile(x.href, x.s.color, 'sparkles', x.name, followers(x.s), 'followers', x.s.summary, x.s.badge, x.s.tone, bars(sumByDay(x.s.platforms, 28), cvar(x.s.color), 'spark'));
+    }));
+  }
+  function brandName(s) { return s.id === 'ugc' ? 'Higgsfield' : s.name; }
+  function brandHome(s) { return s.id === 'ugc' ? '#/ugc/higgsfield' : '#/' + s.id; }
+
   function sectionPage(s, sub) {
     var head = pageHead(s.name, 'Home /', '#/');
-    if (s.kind === 'brand') return sub ? platformPage(s, sub) : brandPage(s);
+    if (s.id === 'ugc' && !sub) return ugcHub(s);
+    if (s.kind === 'brand') return sub && sub !== 'higgsfield' ? platformPage(s, sub) : brandPage(s);
     if (s.kind === 'school') return schoolPage(s, sub);
     if (s.kind === 'clubs') return clubsPage(s, sub);
     if (s.id === 'betting') return bettingPage(s, head);
@@ -848,7 +870,8 @@
         live ? (p.handle || '') + (v.length ? ' · ' + num(v.reduce(function (n, x) { return n + x.v; }, 0)) + ' ' + p.viewsLabel.toLowerCase() + ' 28D' : '') : p.note,
         p.status, live ? 'ok' : p.status === 'error' ? 'bad' : 'idle', bars(v, cvar(c), 'spark'));
     }));
-    return pageHead(s.name, 'Home /', '#/') + '<div class="gapb">' + card('Posting checklist', checklist(s.rows, 'Nothing open. Muse or you can add items to the Sheet.'), s.color) + '</div>' +
+    var inUgc = s.id === 'ugc' || PARENT[s.id] === 'ugc';
+    return pageHead(brandName(s), inUgc ? 'Home / UGC /' : 'Home /', inUgc ? '#/ugc' : '#/') + '<div class="gapb">' + card('Posting checklist', checklist(s.rows, 'Nothing open. Muse or you can add items to the Sheet.'), s.color) + '</div>' +
       heading('Platforms') + t + statTiles(s.stats, s.color);
   }
 
@@ -858,7 +881,8 @@
     var p = s.platforms.filter(function (x) { return x.id === pid; })[0];
     if (!p) return brandPage(s);
     var c = PLAT_COLOR[p.id];
-    var head = pageHead(p.name, 'Home / ' + s.name + ' /', '#/' + s.id, p.status === 'live' ? seg(c) : '');
+    var path = s.id === 'ugc' || PARENT[s.id] === 'ugc' ? 'UGC / ' + brandName(s) : s.name;
+    var head = pageHead(p.name, 'Home / ' + path + ' /', brandHome(s), p.status === 'live' ? seg(c) : '');
     if (p.status !== 'live') return head + '<div class="card">' + '<div class="muted">' + esc(p.note) + '</div></div>';
     var v = inRange(p.views, RANGE), a = inRange(p.aud, RANGE);
     var vSum = v.reduce(function (n, x) { return n + x.v; }, 0);
@@ -1363,14 +1387,14 @@
     CK = [];
     $('view').innerHTML = s ? sectionPage(s, parts[1]) : home(DATA);
     var ph = $('view').querySelector('.pagehead');
-    if (s && ph) {
+    if (s && ph && !(s.id === 'ugc' && !parts[1])) {
       var club = s.kind === 'clubs' ? s.clubs.filter(function (c) { return c.id === parts[1]; })[0] : null;
       ph.insertAdjacentHTML('afterend', quickLinks(club ? club.links : s.links, club ? CLUB_COLORS[club.id] : s.color, club ? club.name : s.name, s.kind === 'brand' && parts[1] === 'youtube'));
     }
     $('app').classList.toggle('sub', !!s);
-    var dockItems = [{ id: '', name: 'Home', icon: 'home', color: 'blue' }].concat(DATA.sections);
+    var dockItems = [{ id: '', name: 'Home', icon: 'home', color: 'blue' }].concat(DATA.sections.filter(topLevel));
     $('dock').innerHTML = dockItems.map(function (x) {
-      var on = (s ? s.id : '') === x.id;
+      var on = (s ? PARENT[s.id] || s.id : '') === x.id;
       return '<a href="#/' + x.id + '" class="' + (on ? 'on' : '') + '" style="--c:' + cvar(x.color) + '">' + icon(x.icon) +
         '<span>' + esc(SHORT[x.id] || x.name) + '</span></a>';
     }).join('');
